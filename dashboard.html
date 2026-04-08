@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Tabungan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-zMhFvM4ZGaVFccVyo2qVlMCE6nvcKva+650/77QKF8vZ4uYZT6TGd84n0pK4lmCp" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-m3kp0nD+4uWJEXq5cTmi0Oz1pTCpzb2qjbZkDXXBVbYt7gjMk5yrb7lsqq0oJyS1OwB+0rZsLkAheVvT8Alw2Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/dashboard.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-icon"><i class="fas fa-wallet"></i></span>
+        <div>
+          <div class="brand-title">TabunganKu</div>
+          <div class="brand-subtitle">Dashboard & laporan</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reports">Laporan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#transactions">Transaksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#settings">Pengaturan</a></li>
+        </ul>
+        <div class="ms-4 d-flex gap-3 align-items-center profile-pill">
+          <span class="status-dot bg-success"></span>
+          <div>
+            <div class="text-white fw-semibold">Hai, Santi</div>
+            <div class="text-muted small">Pintar mengatur keuangan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start mb-4 gap-3">
+      <div>
+        <h1 class="page-title">Ringkasan Tabungan</h1>
+        <p class="text-muted lead">Lihat performa keuangan, transaksi terbaru, dan target tabungan dalam satu tampilan.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary btn-modern" href="#">Tambah Setoran</a>
+        <a class="btn btn-secondary btn-modern" href="#">Unduh Laporan</a>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-xl-4">
+        <article class="info-card info-blue">
+          <div class="card-head">
+            <div>
+              <p class="card-label">Saldo Saat Ini</p>
+              <h2>Rp 12.450.000</h2>
+            </div>
+            <div class="card-icon"><i class="fas fa-wallet"></i></div>
+          </div>
+          <p class="card-text">Stabil dan aman, siap untuk tujuan jangka pendek.</p>
+        </article>
+      </div>
+      <div class="col-sm-6 col-xl-4">
+        <article class="info-card info-green">
+          <div class="card-head">
+            <div>
+              <p class="card-label">Setoran Bulan Ini</p>
+              <h2>Rp 4.250.000</h2>
+            </div>
+            <div class="card-icon"><i class="fas fa-arrow-up-right-dollar"></i></div>
+          </div>
+          <p class="card-text">Target tercapai 85% dengan kemajuan stabil.</p>
+        </article>
+      </div>
+      <div class="col-sm-6 col-xl-4">
+        <article class="info-card info-red">
+          <div class="card-head">
+            <div>
+              <p class="card-label">Pengeluaran</p>
+              <h2>Rp 1.980.000</h2>
+            </div>
+            <div class="card-icon"><i class="fas fa-receipt"></i></div>
+          </div>
+          <p class="card-text">Kontrol pengeluaran agar tetap sesuai anggaran.</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="dashboard-panel mb-4" id="reports">
+      <div class="panel-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+        <div>
+          <h2>Laporan Mingguan</h2>
+          <p class="text-muted">Tinjau performa setoran dan saldo secara cepat.</p>
+        </div>
+        <button class="btn btn-outline-primary btn-modern"><i class="fas fa-chart-line me-2"></i>Lihat detail</button>
+      </div>
+      <div class="row g-4 mt-3">
+        <div class="col-md-6">
+          <div class="mini-card">
+            <div>
+              <span class="mini-title">Target tabungan</span>
+              <h3>Rp 15.000.000</h3>
+            </div>
+            <div class="mini-badge bg-primary">75% tercapai</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mini-card">
+            <div>
+              <span class="mini-title">Rasio simpanan</span>
+              <h3>68% dari penghasilan</h3>
+            </div>
+            <div class="mini-badge bg-success">Sehat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-panel" id="transactions">
+      <div class="panel-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+        <div>
+          <h2>Transaksi Terbaru</h2>
+          <p class="text-muted">Pergerakan dana yang paling baru ditampilkan di sini.</p>
+        </div>
+        <button class="btn btn-outline-success btn-modern"><i class="fas fa-plus-circle me-2"></i>Catat transaksi</button>
+      </div>
+
+      <div class="table-responsive mt-3">
+        <table class="table table-borderless align-middle mb-0 tranz-table">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Deskripsi</th>
+              <th>Kategori</th>
+              <th class="text-end">Nominal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>04 Apr 2026</td>
+              <td>Setoran gaji</td>
+              <td><span class="badge bg-blue">Pendapatan</span></td>
+              <td class="text-end text-success">+ Rp 3.500.000</td>
+            </tr>
+            <tr>
+              <td>02 Apr 2026</td>
+              <td>Belanja bulanan</td>
+              <td><span class="badge bg-red">Pengeluaran</span></td>
+              <td class="text-end text-danger">- Rp 980.000</td>
+            </tr>
+            <tr>
+              <td>31 Mar 2026</td>
+              <td>Transfer tabungan</td>
+              <td><span class="badge bg-green">Simpanan</span></td>
+              <td class="text-end text-success">+ Rp 1.000.000</td>
+            </tr>
+            <tr>
+              <td>29 Mar 2026</td>
+              <td>Bayar listrik</td>
+              <td><span class="badge bg-red">Tagihan</span></td>
+              <td class="text-end text-danger">- Rp 500.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-7Zk9uMwS6G12IoaEL0qslM3Ll300e+N7vCdQYxlsK2QdK7T6cwI3eJxFuB7zFwlH" crossorigin="anonymous"></script>
+</body>
+</html>

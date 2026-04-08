@@ -1,0 +1,276 @@
+═══════════════════════════════════════════════════════════════════════
+🏦 PANDUAN SETUP DATABASE - APLIKASI TABUNGAN PRIBADI
+═══════════════════════════════════════════════════════════════════════
+
+OPSI 1: Setup Menggunakan phpMyAdmin (MUDAH)
+═════════════════════════════════════════════
+
+LANGKAH 1: Buka phpMyAdmin
+──────────────────────────
+1. Pastikan XAMPP sudah running (Apache + MySQL)
+2. Buka browser: http://localhost/phpmyadmin
+3. Login jika diminta (default: user=root, password=kosong)
+
+LANGKAH 2: Buat Database Baru
+──────────────────────────────
+1. Klik menu "+" atau "Databases"
+2. Isi nama database: db_tabungan
+3. Set Collation: utf8_general_ci
+4. Klik "Create"
+
+LANGKAH 3: Import SQL Script
+──────────────────────────────
+1. Pilih database "db_tabungan" dari sidebar
+2. Klik tab "SQL" atau "Import"
+3. Klik "Choose File" (jika Import)
+4. Pilih file: database_script.sql
+5. Klik "Go" atau "Execute"
+6. Maka tabel akan otomatis terbuat
+
+ATAU Manual Copy-Paste:
+1. Klik tab "SQL"
+2. Copy semua kode dari database_script.sql
+3. Paste ke text area
+4. Klik "Go"
+
+LANGKAH 4: Verifikasi Database
+────────────────────────────────
+1. Di sidebar, klik "db_tabungan"
+2. Kamu akan melihat 2 tabel:
+   - users (untuk login)
+   - transaksi (untuk data transaksi)
+3. Double-click tabel untuk lihat data
+4. Tabel users harus punya 1 user demo: admin/123456
+
+═══════════════════════════════════════════════════════════════════════
+
+OPSI 2: Setup Menggunakan Command Line / Terminal
+═════════════════════════════════════════════════
+
+LANGKAH 1: Buka Command Prompt / Terminal
+──────────────────────────────────────────
+Windows:
+- Tekan Win + R
+- Ketik: cmd
+- Tekan Enter
+
+LANGKAH 2: Masuk ke MySQL
+──────────────────────────
+Ketik command:
+mysql -u root -p
+
+Jika muncul prompt password, tekan Enter (password kosong)
+
+LANGKAH 3: Import SQL File
+──────────────────────────
+Ketik command:
+mysql -u root < C:\xampp\htdocs\tabungan\database_script.sql
+
+Atau jika pakai password:
+mysql -u root -p < C:\xampp\htdocs\tabungan\database_script.sql
+
+LANGKAH 4: Verifikasi Database
+────────────────────────────────
+Ketik command:
+mysql -u root
+SHOW DATABASES;
+USE db_tabungan;
+SHOW TABLES;
+SELECT * FROM users;
+SELECT * FROM transaksi;
+
+═══════════════════════════════════════════════════════════════════════
+
+OPSI 3: Setup Manual Menggunakan Query (Jika Gagal Auto)
+════════════════════════════════════════════════════════
+
+LANGKAH 1: Buat Database
+────────────────────────
+CREATE DATABASE IF NOT EXISTS db_tabungan;
+USE db_tabungan;
+
+LANGKAH 2: Buat Tabel Users
+───────────────────────────
+CREATE TABLE IF NOT EXISTS users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+LANGKAH 3: Buat Tabel Transaksi
+───────────────────────────────
+CREATE TABLE IF NOT EXISTS transaksi (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    tanggal DATE NOT NULL,
+    jenis ENUM('masuk', 'keluar') NOT NULL,
+    jumlah DECIMAL(15, 2) NOT NULL,
+    keterangan VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_user_id (user_id),
+    INDEX idx_tanggal (tanggal)
+);
+
+LANGKAH 4: Insert User Demo
+───────────────────────────
+INSERT INTO users (username, password, email) 
+VALUES ('admin', '123456', 'admin@tabungan.local');
+
+LANGKAH 5: Insert Data Sample (Optional)
+──────────────────────────────────────────
+INSERT INTO transaksi (user_id, tanggal, jenis, jumlah, keterangan) VALUES
+(1, '2024-01-01', 'masuk', 5000000, 'Gaji Bulanan'),
+(1, '2024-01-02', 'keluar', 500000, 'Listrik dan Air'),
+(1, '2024-01-03', 'keluar', 300000, 'Makan Sehari-hari'),
+(1, '2024-01-05', 'masuk', 1000000, 'Bonus Proyek'),
+(1, '2024-01-10', 'keluar', 200000, 'Bensin Kendaraan');
+
+═══════════════════════════════════════════════════════════════════════
+
+CEK STATUS DATABASE
+═══════════════════
+
+Query untuk verifikasi:
+
+1. Lihat semua database:
+   SHOW DATABASES;
+   (Harusnya ada: db_tabungan)
+
+2. Gunakan database:
+   USE db_tabungan;
+
+3. Lihat semua tabel:
+   SHOW TABLES;
+   (Harusnya ada: users, transaksi)
+
+4. Lihat struktur tabel users:
+   DESCRIBE users;
+   (Harusnya 5 kolom: id, username, password, email, created_at)
+
+5. Lihat struktur tabel transaksi:
+   DESCRIBE transaksi;
+   (Harusnya 8 kolom: id, user_id, tanggal, jenis, jumlah, keterangan, created_at)
+
+6. Lihat data user:
+   SELECT * FROM users;
+   (Harusnya ada 1 user: admin)
+
+7. Lihat data transaksi:
+   SELECT * FROM transaksi;
+   (Harusnya ada beberapa sample data)
+
+═══════════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+═══════════════
+
+✗ Error: "Can't connect to MySQL server"
+  → Pastikan MySQL sudah running di XAMPP Control Panel
+  → Coba restart MySQL
+
+✗ Error: "Access denied for user 'root'"
+  → Password mungkin berbeda
+  → Ubah di koneksi.php sesuai config komputer Anda
+
+✗ Error: "Database already exists"
+  → Gunakan: DROP DATABASE db_tabungan; sebelum buat ulang
+  → Atau langsung gunakan: CREATE DATABASE IF NOT EXISTS
+
+✗ Error: "Table already exists"
+  → Query sudah punya IF NOT EXISTS, jadi tidak masalah
+
+✗ Table kosong
+  → Pastikan sudah insert data user dan transaksi
+  → Jalankan INSERT query di atas
+
+✗ phpMyAdmin tidak bisa akses database
+  → Refresh halaman
+  → Clear browser cache (Ctrl+Shift+Delete)
+  → Coba buka di tab/window baru
+
+═══════════════════════════════════════════════════════════════════════
+
+KONFIGURASI KONEKSI (koneksi.php)
+═════════════════════════════════
+
+Default config:
+- Host: localhost
+- User: root
+- Password: (kosong)
+- Database: db_tabungan
+
+JIKA BERBEDA, EDIT koneksi.php DI BAGIAN INI:
+
+$host = "localhost";        ← Ubah jika server berbeda
+$user = "root";             ← Ubah jika username MySQL berbeda
+$password = "";             ← Ubah jika ada password MySQL
+$database = "db_tabungan";  ← Ubah jika nama database berbeda
+
+═══════════════════════════════════════════════════════════════════════
+
+STATUS CHECKLIST SEBELUM JALANKAN APLIKASI
+═══════════════════════════════════════════
+
+✓ Apache running (XAMPP Control Panel)
+✓ MySQL running (XAMPP Control Panel)
+✓ Database 'db_tabungan' sudah dibuat
+✓ Tabel 'users' sudah dibuat dengan data
+✓ Tabel 'transaksi' sudah dibuat
+✓ File login.php, index.php, tambah.php, dll sudah ada di folder
+✓ koneksi.php config sudah benar
+
+Jika semua OK, akses: http://localhost/tabungan/login.php
+
+═══════════════════════════════════════════════════════════════════════
+
+LOGIN DEMO
+══════════
+
+Username: admin
+Password: 123456
+
+═══════════════════════════════════════════════════════════════════════
+
+PERTANYAAN YANG SERING DIAJUKAN (FAQ)
+════════════════════════════════════
+
+Q: Dimana folder aplikasi harus disimpan?
+A: Di: C:\xampp\htdocs\tabungan\
+
+Q: Apakah harus XAMPP?
+A: Tidak, bisa pakai server PHP lainnya (seperti WAMP, LAMP)
+
+Q: Bisakah mengubah config database?
+A: Ya, edit koneksi.php sesuai kebutuhan
+
+Q: Bagaimana cara membuat user baru?
+A: INSERT query di phpMyAdmin atau langsung di database
+
+Q: Database terdelete, bagaimana?
+A: Jalankan lagi database_script.sql di phpMyAdmin
+
+Q: Bagaimana cara backup data?
+A: Di phpMyAdmin, Export database menjadi file SQL
+
+Q: Apakah aman untuk production?
+A: Tidak, hanya untuk demo/learning. Kurang enkripsi password, CSRF, dll
+
+═══════════════════════════════════════════════════════════════════════
+
+NEXT STEPS
+══════════
+
+1. Setelah setup selesai → Coba login ke aplikasi
+2. Tambah beberapa transaksi untuk testing
+3. Lihat apakah saldo, pemasukan, pengeluaran terhitung dengan benar
+4. Coba hapus data, logout, login kembali
+5. Jika semua berfungsi normal → Aplikasi ready to use!
+
+═══════════════════════════════════════════════════════════════════════
+
+Jika masih ada masalah, cek file README.md untuk penjelasan lebih detail.
+
+Happy Saving! 💰✨

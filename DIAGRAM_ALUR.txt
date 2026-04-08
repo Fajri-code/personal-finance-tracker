@@ -1,0 +1,406 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 ALUR APLIKASI & DIAGRAM VISUAL
+Aplikasi Tabungan Pribadi
+═══════════════════════════════════════════════════════════════════════════════
+
+DIAGRAM 1: ALUR USER LOGIN & AKSES
+═══════════════════════════════════
+
+                    User Akses
+                        │
+                        ▼
+                STATUS: Check Session
+                        │
+                ┌───────┴────────┐
+                │                │
+           Session Ada      Session Kosong
+                │                │
+                ▼                ▼
+            index.php      login.php
+         (Dashboard)      (Authentifikasi)
+                              │
+                        ┌─────┴──────┐
+                        │            │
+                    Login OK     Login Fail
+                        │            │
+                        ▼            ▼
+                    SET SESSION  Error Message
+                        │         (Tampilkan)
+                        │            │
+                        └─────┬──────┘
+                              │
+                              ▼
+                          index.php
+                        (Dashboard)
+
+
+DIAGRAM 2: FLOW DASHBOARD (index.php)
+═════════════════════════════════════
+
+         User Akses index.php
+                │
+                ▼
+         Cek Session
+                │
+        ┌───────┴────────┐
+        │                │
+     Valid           Invalid
+        │                │
+        ▼                ▼
+    Load Data         Redirect
+      QUERY          login.php
+        │
+    ┌───┴───┬───────┬─────────┐
+    ▼       ▼       ▼         ▼
+ Total   Total   Total      List
+ Saldo  Masuk  Keluar   Transaksi
+    │       │       │         │
+    └───────┴───────┴────┬────┘
+                        ▼
+                  Render HTML
+                        │
+                ┌───────┼────────┐
+                ▼       ▼        ▼
+            Card 1  Card 2   Table +
+            Saldo  Masuk    Actions
+                          (Tampilkan
+                        Tambah/Hapus)
+
+
+DIAGRAM 3: FLOW TAMBAH TRANSAKSI (tambah.php)
+═════════════════════════════════════════════
+
+     User Klik "Tambah"
+            │
+            ▼
+        tambah.php
+            │
+    ┌───────┴────────┐
+    │                │
+  GET              POST
+    │                │
+    ▼                ▼
+Display Form    Get Form Data
+    │                │
+    ▼                ▼
+  Form HTML     Validation
+    │                │
+    │          ┌──────┴──────┐
+    │          │             │
+    │       Valid          Error
+    │       (✓)            (✗)
+    │          │             │
+    │          ▼             ▼
+    │      INSERT DB   Show Error
+    │      to Database  Message
+    │          │             │
+    │          ▼             │
+    │      Success ◄─────────┘
+    │          │
+    │          ▼
+    │    Redirect to
+    │     index.php
+    │
+    └──────────┬──────────┘
+               │
+        ┌──────┴──────┐
+        ▼             ▼
+     Input         Cancel
+     Form        Return to
+                 Dashboard
+
+
+DIAGRAM 4: STRUKTUR DATABASE & RELASI
+════════════════════════════════════════
+
+    ┌──────────────────┐
+    │     USERS        │
+    ├──────────────────┤
+    │ id (PK)          │
+    │ username (UNIQUE)│
+    │ password         │
+    │ email            │
+    │ created_at       │
+    └─────────┬────────┘
+              │ (FK)
+              │ 1 : N
+              │
+    ┌─────────▼────────────┐
+    │    TRANSAKSI         │
+    ├──────────────────────┤
+    │ id (PK)              │
+    │ user_id (FK)         │─→ users(id)
+    │ tanggal (DATE)       │
+    │ jenis (ENUM)         │
+    │ jumlah (DECIMAL)     │
+    │ keterangan (VARCHAR) │
+    │ created_at           │
+    └──────────────────────┘
+
+Relasi:
+  1 User → Many Transaksi
+  1 Transaksi → 1 User
+
+
+DIAGRAM 5: ALUR HAPUS TRANSAKSI (hapus.php)
+═════════════════════════════════════════════
+
+    User Klik "Hapus"
+           │
+           ▼
+      Confirmation Dialog
+           │
+       ┌───┴───┐
+       │       │
+      Yes      No
+       │       │
+       ▼       ▼
+   hapus.php Cancel
+       │     (Back to
+       ▼     Dashboard)
+  Get ID
+   from URL
+       │
+       ▼
+  Check ID Valid
+       │
+   ┌───┴───┐
+   │       │
+ Valid   Invalid
+   │       │
+   ▼       ▼
+Check   Redirect
+User    to index
+   │
+   ├─ User Match ──→ DELETE
+   │                   │
+   │                   ▼
+   │             Redirect to
+   │              index.php
+   │
+   └─ No Match ──→ Redirect to
+                    index.php
+
+
+DIAGRAM 6: STRUKTUR FOLDER & FILE
+═══════════════════════════════════════════
+
+tabungan/
+│
+├── 🌐 HTML/PHP Pages
+│   ├── login.php ........................ Authentifikasi
+│   ├── index.php ........................ Dashboard
+│   ├── tambah.php ....................... Form Input
+│   └── logout.php ....................... Exit Session
+│
+├── 🔧 Backend/Utility
+│   ├── koneksi.php ...................... DB Connection
+│   └── hapus.php ........................ Delete Handler
+│
+├── 📚 Documentation
+│   ├── README.md ........................ Main Docs
+│   ├── QUICK_START.txt ................. Quick Setup
+│   ├── SETUP_DATABASE.txt .............. DB Tutorial
+│   ├── FILE_LIST.txt ................... File Inventory
+│   ├── DOKUMENTASI_TEKNIS.php .......... Tech Docs
+│   ├── DIAGRAM_& ALUR.txt .............. This File
+│   ├── SQL_QUERIES.sql ................. Query Library
+│   └── database_script.sql ............. DB Init Script
+│
+└── 🎨 Assets
+    └── assets/
+        └── style.css ................... Custom Styling
+
+
+DIAGRAM 7: COMPONENT BOOTSTRAP YANG DIGUNAKAN
+═════════════════════════════════════════════
+
+Bootstrap 5 CDN + Custom CSS
+
+┌─ LAYOUT ─────────────────┐
+│ .container               │
+│ .row / .col-md-*         │
+│ .table-responsive        │
+└──────────────────────────┘
+
+┌─ NAVIGATION ──────────────┐
+│ .navbar                   │
+│ .navbar-brand             │
+│ .nav-link                 │
+│ .navbar-dark / bg-primary │
+└───────────────────────────┘
+
+┌─ CARDS ────────────────────┐
+│ .card                      │
+│ .card-header               │
+│ .card-body                 │
+│ .card-title                │
+│ .bg-primary/success/danger │
+└────────────────────────────┘
+
+┌─ FORMS ─────────────────┐
+│ .form-control           │
+│ .form-select            │
+│ .form-label             │
+│ .form-group             │
+└─────────────────────────┘
+
+┌─ TABLES ──────────────────┐
+│ .table                    │
+│ .table-hover             │
+│ .thead / .tbody          │
+└───────────────────────────┘
+
+┌─ ALERTS ──────────────────┐
+│ .alert                    │
+│ .alert-success            │
+│ .alert-danger             │
+│ .alert-info               │
+└───────────────────────────┘
+
+┌─ BUTTONS ──────────────────┐
+│ .btn                       │
+│ .btn-primary/success/danger│
+│ .btn-sm / .btn-lg         │
+└────────────────────────────┘
+
+┌─ UTILITIES ─────────────────┐
+│ .mt-5 / .mb-3 / .px-3      │
+│ .fw-bold                    │
+│ .text-center / .text-end   │
+│ .d-flex / .flex utilities  │
+└─────────────────────────────┘
+
+
+DIAGRAM 8: DATA FLOW APLIKASI
+═════════════════════════════
+
+         ┌─ HTTP Request ──┐
+         │                 ▼
+    Browser      ┌─────────────────┐
+         │       │   PHP Script    │
+         │       │   (login.php)   │
+         │       └────┬────────────┘
+         │            │
+         │       ┌────┴────┐
+         │       ▼         ▼
+         │   Validasi   Query DB
+         │       │      (table:users)
+         │       └────┬────┘
+         │            ▼
+         │     Set Session
+         │            │
+         └────────────┤
+                      ▼
+         HTTP Response
+         (HTML + CSS + JS)
+
+
+DIAGRAM 9: KEAMANAN (SECURITY) LAYERS
+═════════════════════════════════════
+
+   ┌─ LAYER 1: Session Based Auth ─┐
+   │ User harus login terlebih      │
+   │ Setiap akses cek $_SESSION     │
+   │ Redirect ke login jika invalid │
+   └────────────────────────────────┘
+                │
+   ┌─ LAYER 2: Prepared Statements ─┐
+   │ Prevent SQL Injection          │
+   │ Semua query pakai ?             │
+   │ Bind parameter dengan type     │
+   └────────────────────────────────┘
+                │
+   ┌─ LAYER 3: User Isolation ─┐
+   │ Data filter per user       │
+   │ WHERE user_id = $_SESSION  │
+   │ Tidak bisa akses data lain │
+   └────────────────────────────┘
+                │
+   ┌─ LAYER 4: Input Validation ─┐
+   │ Cek field tidak kosong      │
+   │ Validasi tipe data          │
+   │ Sanitasi output             │
+   └────────────────────────────┘
+                │
+                ▼
+           SAFE APPLICATION
+
+
+DIAGRAM 10: TRANSACTION FLOW
+════════════════════════════
+
+┌─ USER INPUT ─────┐
+│ POST Form Data    │
+└────────┬──────────┘
+         │
+         ▼
+    ┌─ VALIDATION ─────────┐
+    │ Check fields          │
+    │ Check types           │
+    │ Check constraints     │
+    └─────────┬─────────────┘
+              │
+         ┌────┴────┐
+         │         │
+      FAIL      PASS
+         │         │
+         ▼         ▼
+    Error Msg   Database
+    (show)      UPDATE
+         │         │
+         │         ▼
+         │    Commit
+         │         │
+         │         ▼
+         │    Success
+         │         │
+         └────┬────┘
+              │
+              ▼
+         Response HTML
+         (Redirect /
+          Refresh)
+
+
+QUERY FLOW DIAGRAM
+═══════════════════
+
+DATA DIPERLUKAN UNTUK DASHBOARD:
+
+1. Total Saldo
+   SELECT SUM(CASE WHEN jenis='masuk' THEN jumlah
+                  WHEN jenis='keluar' THEN -jumlah END)
+        │
+        ▼
+   Display di Card "Saldo"
+
+2. Total Pemasukan
+   SELECT SUM(jumlah) WHERE jenis='masuk'
+        │
+        ▼
+   Display di Card "Pemasukan"
+
+3. Total Pengeluaran
+   SELECT SUM(jumlah) WHERE jenis='keluar'
+        │
+        ▼
+   Display di Card "Pengeluaran"
+
+4. List Transaksi
+   SELECT * ORDER BY tanggal DESC LIMIT 50
+        │
+        ▼
+   Display di Tabel
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+CATATAN DIAGRAM:
+- Semua arrow (─→ atau ▼) menunjukkan alur/flow
+- PK = Primary Key
+- FK = Foreign Key
+- ✓ = Success / Valid
+- ✗ = Error / Invalid
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,165 @@
+🏦 APLIKASI TABUNGAN PRIBADI - PANDUAN QUICK START
+=================================================
+
+LANGKAH 1: Setup Database
+------------------------
+1. Buka phpMyAdmin: http://localhost/phpmyadmin
+2. Klik tombol "SQL" atau "Query"
+3. Copy-paste semua kode dari file: database_script.sql
+4. Klik Execute/Go
+5. Database 'db_tabungan' akan otomatis terbuat
+
+LANGKAH 2: Verifikasi File
+--------------------------
+Pastikan folder tabungan di c:\xampp\htdocs\tabungan\ memiliki:
+✓ koneksi.php
+✓ login.php
+✓ index.php
+✓ tambah.php
+✓ hapus.php
+✓ logout.php
+✓ database_script.sql
+✓ README.md
+✓ assets/style.css
+
+LANGKAH 3: Jalankan Aplikasi
+----------------------------
+1. Start XAMPP (Apache + MySQL harus running)
+2. Buka browser: http://localhost/tabungan/login.php
+3. Login dengan:
+   - Username: admin
+   - Password: 123456
+4. Done! ✨
+
+FITUR YANG TERSEDIA
+------------------
+✓ Login dengan username/password
+✓ Dashboard dengan statistik saldo, pemasukan, pengeluaran
+✓ Tambah transaksi (masuk/keluar)
+✓ Riwayat transaksi dalam tabel
+✓ Hapus transaksi
+✓ Logout
+
+STRUKTUR DATABASE
+-----------------
+
+Tabel USERS:
+- id (INT, Primary Key)
+- username (VARCHAR 50, UNIQUE)
+- password (VARCHAR 255)
+- email (VARCHAR 100)
+- created_at (TIMESTAMP)
+
+Tabel TRANSAKSI:
+- id (INT, Primary Key)
+- user_id (INT, Foreign Key)
+- tanggal (DATE)
+- jenis (ENUM: 'masuk' atau 'keluar')
+- jumlah (DECIMAL 15,2)
+- keterangan (VARCHAR 255)
+- created_at (TIMESTAMP)
+
+INFORMASI LOGIN DEMO
+--------------------
+Username: admin
+Password: 123456
+
+PENJELASAN SINGKAT SETIAP FILE
+-------------------------------
+
+📄 koneksi.php
+   - File untuk koneksi ke database MySQL
+   - Hostname: localhost
+   - User: root
+   - Password: (kosong)
+   - Database: db_tabungan
+   - Diinclude di semua file PHP lainnya
+
+📄 login.php
+   - Halaman login
+   - Validasi username & password
+   - Session management
+   - Redirect ke index jika sudah login
+
+📄 index.php
+   - Dashboard utama
+   - Menampilkan total saldo, pemasukan, pengeluaran
+   - Tabel riwayat transaksi
+   - Tombol tambah dan hapus transaksi
+   - Navbar dengan info user dan logout
+
+📄 tambah.php
+   - Form untuk menambah transaksi baru
+   - Input: tanggal, jenis, jumlah, keterangan
+   - Validasi input
+   - Insert ke database
+   - Notifikasi success/error
+
+📄 hapus.php
+   - Script untuk menghapus transaksi
+   - Cek apakah user memiliki transaksi tersebut
+   - Delete dari database
+   - Redirect ke index
+
+📄 logout.php
+   - Destroy session user
+   - Redirect ke login page
+
+📄 database_script.sql
+   - SQL script untuk membuat database
+   - Buat tabel users dan transaksi
+   - Insert user demo dan data contoh
+
+📄 style.css
+   - Custom CSS styling
+   - Bootstrap customization
+   - Responsive design
+   - Animation dan hover effects
+
+TIPS & TRICKS
+-------------
+
+1. Menambah User Baru:
+   INSERT INTO users (username, password, email) 
+   VALUES ('user2', 'password123', 'user2@example.com');
+
+2. Lihat Total Saldo:
+   SELECT SUM(CASE WHEN jenis='masuk' THEN jumlah 
+             WHEN jenis='keluar' THEN -jumlah END) as saldo
+   FROM transaksi WHERE user_id = 1;
+
+3. Lihat Ringkasan per Bulan:
+   SELECT DATE_FORMAT(tanggal,'%Y-%m') as bulan,
+          SUM(CASE WHEN jenis='masuk' THEN jumlah ELSE 0 END) as masuk,
+          SUM(CASE WHEN jenis='keluar' THEN jumlah ELSE 0 END) as keluar
+   FROM transaksi
+   GROUP BY DATE_FORMAT(tanggal,'%Y-%m')
+   ORDER BY bulan DESC;
+
+TROUBLESHOOTING
+---------------
+
+❌ Error "Koneksi gagal"
+   → Pastikan MySQL sedang running
+   → Cek config di koneksi.php (host, user, password, database)
+
+❌ Page blank / tidak ada konten
+   → Lihat error di phpMyAdmin atau browser console (F12)
+   → Check file path sudah benar
+   → Pastikan semua file sudah di folder yang tepat
+
+❌ Session tidak berfungsi
+   → Pastikan login.php sudah di akses terlebih dahulu
+   → Cek browser cookie settings
+   → Restart browser jika perlu
+
+❌ Form transaksi tidak tersimpan
+   → Cek input sudah diisi semua
+   → Validasi jumlah harus angka positif
+   → Cek database connection OK
+
+CONTACT & SUPPORT
+-----------------
+Jika ada pertanyaan atau kendala, silakan cek README.md untuk penjelasan lebih detail.
+
+Happy Saving! 💰✨
